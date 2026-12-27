@@ -157,8 +157,7 @@ static int parse_dt(struct device *dev, struct ovt_tcm_board_data *bdata)
 
 	prop = of_find_property(np, "ovt,irq-gpio", NULL);
 	if (prop && prop->length) {
-		bdata->irq_gpio = of_get_named_gpio_flags(np, "ovt,irq-gpio", 0,
-				(enum of_gpio_flags *)&bdata->irq_flags);
+		bdata->irq_gpio = of_get_named_gpio(np, "ovt,irq-gpio", 0);
 	} else {
 		bdata->irq_gpio = -1;
 	}
@@ -172,8 +171,7 @@ static int parse_dt(struct device *dev, struct ovt_tcm_board_data *bdata)
 	
 	prop = of_find_property(np, "ovt,cs-gpio", NULL);
 	if (prop && prop->length) {
-		bdata->cs_gpio = of_get_named_gpio_flags(np, "ovt,cs-gpio", 0,
-				(enum of_gpio_flags *)&bdata->cs_gpio);
+		bdata->cs_gpio = of_get_named_gpio(np, "ovt,cs-gpio", 0);
 	} else {
 		bdata->cs_gpio = -1;
 	}
@@ -192,7 +190,7 @@ static int parse_dt(struct device *dev, struct ovt_tcm_board_data *bdata)
 
 	prop = of_find_property(np, "ovt,power-gpio", NULL);
 	if (prop && prop->length) {
-		bdata->power_gpio = of_get_named_gpio_flags(np, "ovt,power-gpio", 0, NULL);
+		bdata->power_gpio = of_get_named_gpio(np, "ovt,power-gpio", 0);
 	} else {
 		bdata->power_gpio = -1;
 	}
@@ -227,8 +225,7 @@ static int parse_dt(struct device *dev, struct ovt_tcm_board_data *bdata)
 
 	prop = of_find_property(np, "ovt,reset-gpio", NULL);
 	if (prop && prop->length) {
-		bdata->reset_gpio = of_get_named_gpio_flags(np,
-				"ovt,reset-gpio", 0, NULL);
+		bdata->reset_gpio = of_get_named_gpio(np, "ovt,reset-gpio", 0);
 	} else {
 		bdata->reset_gpio = -1;
 	}
@@ -280,8 +277,7 @@ static int parse_dt(struct device *dev, struct ovt_tcm_board_data *bdata)
 
 	prop = of_find_property(np, "ovt,tpio-reset-gpio", NULL);
 	if (prop && prop->length) {
-		bdata->tpio_reset_gpio = of_get_named_gpio_flags(np,
-				"ovt,tpio-reset-gpio", 0, NULL);
+		bdata->tpio_reset_gpio = of_get_named_gpio(np, "ovt,tpio-reset-gpio", 0);
 	} else {
 		bdata->tpio_reset_gpio = -1;
 	}

@@ -10,6 +10,7 @@
  */
 
 #include "sec_input.h"
+#include <linux/pinctrl/consumer.h>
 
 #if !IS_ENABLED(CONFIG_SEC_KUNIT)
 #define __visible_for_testing static
@@ -1380,7 +1381,7 @@ int sec_input_parse_dt(struct device *dev)
 
 	pdata->irq_gpio = of_get_named_gpio(np, "sec,irq_gpio", 0);
 	if (gpio_is_valid(pdata->irq_gpio)) {
-		ret = devm_gpio_request_one(dev, pdata->irq_gpio, GPIOF_DIR_IN, "sec,tsp_int");
+		ret = devm_gpio_request_one(dev, pdata->irq_gpio, GPIOF_IN, "sec,tsp_int");
 		if (ret) {
 			input_err(true, dev, "%s: Unable to request tsp_int [%d]\n", __func__, pdata->irq_gpio);
 			return -EINVAL;
@@ -1763,7 +1764,7 @@ __visible_for_testing ssize_t sec_input_enabled_store(struct device *dev,
 	struct input_dev *input_dev = to_input_dev(dev);
 	struct sec_ts_plat_data *pdata = input_dev->dev.parent->platform_data;
 
-	ret = strtobool(buf, &enable);
+	ret = kstrtobool(buf, &enable);
 	if (ret)
 		return ret;
 

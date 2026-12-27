@@ -1514,7 +1514,13 @@ static int nvt_parse_dt(struct device *dev)
 	}
 
 #if NVT_TOUCH_SUPPORT_HW_RST
-	ts->reset_gpio = of_get_named_gpio_flags(np, "novatek,reset-gpio", 0, &ts->reset_flags);
+	{
+		struct of_phandle_args args;
+		ts->reset_gpio = of_get_named_gpio(np, "novatek,reset-gpio", 0);
+		ts->reset_flags = 0;
+		if (!of_parse_phandle_with_args(np, "novatek,reset-gpio", "#gpio-cells", 0, &args) && args.args_count >= 2)
+			ts->reset_flags = args.args[1];
+	}
 	input_info(true, dev, "%s: novatek,reset-gpio=%d\n", __func__, ts->reset_gpio);
 #endif
 	platdata->irq_gpio = of_get_named_gpio(np, "novatek,irq-gpio", 0);

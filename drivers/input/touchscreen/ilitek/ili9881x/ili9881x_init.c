@@ -1021,7 +1021,7 @@ static int parse_dt(void)
 
 	prop = of_find_property(np, "ilitek,cs-gpio", NULL);
 	if (prop && prop->length)
-		ilits->cs_gpio = of_get_named_gpio_flags(np, "ilitek,cs-gpio", 0, NULL);
+		ilits->cs_gpio = of_get_named_gpio(np, "ilitek,cs-gpio", 0);
 	else
 		ilits->cs_gpio = -1;
 	input_info(true, ilits->dev, "%s ilits->cs_gpio : %d\n", __func__, ilits->cs_gpio);
