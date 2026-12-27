@@ -36,23 +36,30 @@ jobs:
 
       - name: Configure (a14x_minimal_defconfig)
         run: |
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=$OUT a14x_minimal_defconfig
+          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT" a14x_minimal_defconfig
 
       - name: Disable heavy debug options (reduce RAM)
         run: |
-          cd "$OUT"
-          # reduce RAM usage
-          scripts/config --file .config \
+          # reduce RAM usage / avoid missing toolchains in CI
+          "$GITHUB_WORKSPACE/scripts/config" --file "$OUT/.config" \
             -d LTO_CLANG_THIN \
             -d LTO_CLANG_FULL \
             -d GENDWARFKSYMS \
+            -d DEBUG_INFO \
+            -d DEBUG_INFO_DWARF5 \
+            -d DEBUG_INFO_COMPRESSED_ZSTD \
             -d DEBUG_INFO_BTF \
             -d KCOV \
             -d KASAN \
             -d KMSAN \
-            -d UBSAN || true
-          cd "$GITHUB_WORKSPACE"
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O=$OUT olddefconfig
+            -d UBSAN \
+            -d RUST \
+            -d RUST_KERNEL \
+            -d RUST_BUILD_ASSERT_ALLOW \
+            -d RUST_INLINE_HELPERS \
+            -d SAMPLES_RUST \
+            -d ANDROID_BINDER_IPC_RUST || true
+          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT" olddefconfig
 
       - name: Build Image + DTBs
         run: |

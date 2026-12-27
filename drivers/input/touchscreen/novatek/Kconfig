@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+source "drivers/input/touchscreen/novatek/nt36523_spi/Kconfig"

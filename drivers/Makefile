@@ -194,4 +194,7 @@ obj-$(CONFIG_DRM_ACCEL)		+= accel/
 obj-$(CONFIG_CDX_BUS)		+= cdx/
 obj-$(CONFIG_DPLL)		+= dpll/
 
+obj-y				+= gpu/drm/samsung/panel/
+obj-y				+= gpu/drm/samsung/panel/tft_common/
+
 obj-$(CONFIG_S390)		+= s390/

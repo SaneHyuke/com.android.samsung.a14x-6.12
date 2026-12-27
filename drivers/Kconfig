@@ -245,4 +245,8 @@ source "drivers/cdx/Kconfig"
 
 source "drivers/dpll/Kconfig"
 
+source "drivers/gpu/drm/samsung/panel/Kconfig"
+
+source "drivers/gpu/drm/samsung/panel/tft_common/Kconfig"
+
 endmenu
